@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sourav Garg — Healthcare Recruiter</title>
+<meta name="description" content="Senior Healthcare Recruiter at PACER Staffing. 60+ positions closed, $200+ gross margin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET ─────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font:inherit}
+ul{list-style:none}
+
+/* ─── CANVAS ────────────────────────────────────────────── */
+#bgCanvas{position:fixed;inset:0;z-index:0;width:100%;height:100%;}
+#noise{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;
+}
+
+/* ─── THEME VARS ─────────────────────────────────────────── */
+:root{
+  --fH:'Cormorant Garamond',serif;
+  --fB:'Instrument Sans',sans-serif;
+  --fM:'Space Mono',monospace;
+  --r:12px;
+  --ease:all 0.4s cubic-bezier(0.23,1,0.32,1);
+}
+
+/* DARK (default) */
+[data-theme="dark"]{
+  --bg-fill:rgba(9,12,15,0.90);
+  --sidebar-bg:rgba(9,12,15,0.65);
+  --txt:#e8e4dd;
+  --muted:#7a7870;
+  --paper:rgba(255,255,255,0.04);
+  --paperH:rgba(255,255,255,0.07);
+  --gold:#c9a96e;
+  --gold2:#e8c98a;
+  --teal:#4ecdc4;
+  --border:rgba(201,169,110,0.18);
+  --borderH:rgba(201,169,110,0.45);
+  --divider:rgba(201,169,110,0.14);
+  --input-bg:rgba(255,255,255,0.04);
+  --canvas-fill:rgba(9,12,15,0.90);
+  --ptcol1:201,169,110;
+  --ptcol2:78,205,196;
+  --ptcol3:232,228,221;
+  --nebcol1:rgba(201,169,110,0.030);
+  --nebcol2:rgba(78,205,196,0.024);
+  --nebcol3:rgba(255,107,138,0.018);
+  --linecol:rgba(201,169,110,0.09);
+  --loader-bg:#090c0f;
+}
+
+/* LIGHT */
+[data-theme="light"]{
+  --bg-fill:rgba(245,241,234,0.88);
+  --sidebar-bg:rgba(245,241,234,0.80);
+  --txt:#1a1714;
+  --muted:#6b6558;
+  --paper:rgba(0,0,0,0.04);
+  --paperH:rgba(0,0,0,0.07);
+  --gold:#9a6f30;
+  --gold2:#b88a3e;
+  --teal:#2a9d96;
+  --border:rgba(154,111,48,0.22);
+  --borderH:rgba(154,111,48,0.5);
+  --divider:rgba(154,111,48,0.18);
+  --input-bg:rgba(0,0,0,0.04);
+  --canvas-fill:rgba(245,241,234,0.88);
+  --ptcol1:154,111,48;
+  --ptcol2:42,157,150;
+  --ptcol3:26,23,20;
+  --nebcol1:rgba(154,111,48,0.06);
+  --nebcol2:rgba(42,157,150,0.045);
+  --nebcol3:rgba(200,100,120,0.035);
+  --linecol:rgba(154,111,48,0.12);
+  --loader-bg:#f5f1ea;
+}
+
+/* ─── APP ────────────────────────────────────────────────── */
+#app{position:fixed;inset:0;z-index:10;display:flex;}
+
+/* ─── SIDEBAR ────────────────────────────────────────────── */
+#sidebar{
+  width:68px;height:100%;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:space-between;padding:28px 0;
+  border-right:1px solid var(--border);
+  background:var(--sidebar-bg);
+  backdrop-filter:blur(24px);
+  flex-shrink:0;z-index:20;
+  transition:width 0.45s cubic-bezier(0.23,1,0.32,1);
+  overflow:hidden;
+}
+#sidebar:hover{width:196px;}
+.sb-logo{
+  font-family:var(--fH);font-size:1.6rem;font-weight:700;
+  color:var(--gold);white-space:nowrap;padding:0 20px;letter-spacing:-0.01em;
+}
+.sb-nav{display:flex;flex-direction:column;gap:3px;width:100%;padding:0 10px;}
+.sb-link{
+  display:flex;align-items:center;gap:14px;padding:10px 10px;border-radius:9px;
+  color:var(--muted);font-family:var(--fB);font-size:0.77rem;font-weight:500;
+  letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;
+  transition:var(--ease);white-space:nowrap;border:1px solid transparent;
+}
+.sb-link:hover{color:var(--txt);background:var(--paper);border-color:var(--border);}
+.sb-link.active{color:var(--gold);background:rgba(154,111,48,0.08);border-color:var(--border);}
+.sb-icon{font-size:1rem;flex-shrink:0;width:22px;text-align:center;}
+.sb-lbl{opacity:0;transform:translateX(-6px);transition:var(--ease);}
+#sidebar:hover .sb-lbl{opacity:1;transform:translateX(0);}
+.sb-btm{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 10px;width:100%;}
+.sb-soc{
+  display:flex;align-items:center;gap:14px;padding:8px 10px;border-radius:8px;
+  color:var(--muted);font-family:var(--fM);font-size:0.6rem;cursor:pointer;
+  transition:var(--ease);white-space:nowrap;width:100%;border:1px solid transparent;
+}
+.sb-soc:hover{color:var(--gold);border-color:var(--border);}
+.sb-line{width:1px;height:28px;background:var(--border);}
+
+/* theme toggle in sidebar bottom */
+.theme-btn{
+  display:flex;align-items:center;gap:14px;padding:8px 10px;border-radius:8px;
+  color:var(--muted);font-family:var(--fM);font-size:0.72rem;cursor:pointer;
+  transition:var(--ease);white-space:nowrap;width:100%;border:1px solid transparent;
+}
+.theme-btn:hover{color:var(--gold);border-color:var(--border);}
+.theme-icon{font-size:1rem;flex-shrink:0;width:22px;text-align:center;}
+.theme-lbl{opacity:0;transform:translateX(-6px);transition:var(--ease);}
+#sidebar:hover .theme-lbl{opacity:1;transform:translateX(0);}
+
+/* ─── PAGES ──────────────────────────────────────────────── */
+#pages{flex:1;height:100%;overflow:hidden;position:relative;}
+.page{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding:48px 60px 80px;opacity:0;pointer-events:none;
+  transform:translateY(18px);
+  transition:opacity 0.5s cubic-bezier(0.23,1,0.32,1),transform 0.5s cubic-bezier(0.23,1,0.32,1);
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+.page::-webkit-scrollbar{width:4px;}
+.page::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.page.active{opacity:1;pointer-events:all;transform:translateY(0);}
+
+/* ─── PAGE TOP BAR ───────────────────────────────────────── */
+.ptop{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:52px;padding-bottom:20px;border-bottom:1px solid var(--divider);
+}
+.ptag{
+  font-family:var(--fM);font-size:0.63rem;color:var(--muted);
+  letter-spacing:0.2em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+.ptag::before{content:'';display:block;width:18px;height:1px;background:var(--gold);}
+.pnum{font-family:var(--fM);font-size:0.63rem;color:var(--muted);letter-spacing:0.1em;}
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+.lead{font-family:var(--fB);font-size:0.97rem;line-height:1.88;color:var(--muted);font-weight:400;}
+.sm{font-family:var(--fM);font-size:0.6rem;letter-spacing:0.14em;color:var(--muted);}
+
+/* ─── CARD / PILL / DIVIDER / BTN ───────────────────────── */
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);backdrop-filter:blur(12px);transition:var(--ease);}
+.card:hover{background:var(--paperH);border-color:var(--borderH);}
+.pill{display:inline-flex;align-items:center;padding:5px 13px;border-radius:50px;font-family:var(--fB);font-size:0.74rem;font-weight:500;border:1px solid var(--border);color:var(--muted);transition:var(--ease);}
+.pill:hover{border-color:var(--gold);color:var(--gold);}
+.pill-g{border-color:var(--borderH);color:var(--gold);background:rgba(154,111,48,0.07);}
+.pill-t{border-color:rgba(78,205,196,0.35);color:var(--teal);background:rgba(78,205,196,0.05);}
+.div{height:1px;background:var(--divider);margin:28px 0;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:8px;font-family:var(--fB);font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;transition:var(--ease);}
+.btn-g{background:var(--gold);color:#090c0f;}
+.btn-g:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(154,111,48,0.3);}
+.btn-o{border:1px solid var(--border);color:var(--txt);}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ─── REVEAL ─────────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.08s}.d2{transition-delay:0.16s}.d3{transition-delay:0.24s}
+.d4{transition-delay:0.32s}.d5{transition-delay:0.4s}
+
+/* ─── PAGE DOTS ──────────────────────────────────────────── */
+#pgDots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:8px;}
+.pd{width:5px;height:5px;border-radius:50%;background:var(--border);transition:var(--ease);cursor:pointer;}
+.pd.active{background:var(--gold);box-shadow:0 0 7px rgba(201,169,110,0.5);}
+
+/* ════════════════════════════════════════════════════════
+   PAGE 1 — HOME
+   ════════════════════════════════════════════════════════ */
+#pg-home{padding:0;}
+.home-wrap{display:grid;grid-template-columns:1fr 370px;height:100%;}
+.home-l{
+  padding:48px 52px 48px 60px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-right:1px solid var(--divider);
+  overflow-y:auto;
+}
+.home-l::-webkit-scrollbar{width:0;}
+.home-r{padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;}
+.home-r::-webkit-scrollbar{width:0;}
+
+.htag{display:flex;align-items:center;gap:10px;font-family:var(--fM);font-size:0.63rem;color:var(--muted);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:28px;}
+.htag-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 7px var(--teal);animation:blink2 2s ease-in-out infinite;}
+@keyframes blink2{0%,100%{opacity:1;}50%{opacity:0.35;}}
+
+.hname{font-family:var(--fH);font-size:clamp(4.5rem,8.5vw,9.5rem);font-weight:300;line-height:0.86;letter-spacing:-0.03em;color:var(--txt);}
+.hname .ghost{display:block;padding-left:0.12em;color:transparent;-webkit-text-stroke:1px var(--border);transition:var(--ease);}
+[data-theme="light"] .hname .ghost{-webkit-text-stroke:1px rgba(26,23,20,0.25);}
+.htitle{font-family:var(--fH);font-size:clamp(1rem,1.8vw,1.45rem);font-weight:400;font-style:italic;color:var(--gold);margin-top:16px;margin-bottom:24px;letter-spacing:0.01em;}
+.hdesc{font-family:var(--fB);font-size:0.93rem;line-height:1.88;color:var(--muted);max-width:450px;margin-bottom:32px;}
+.hdesc strong{color:var(--txt);font-weight:500;}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+.hpills{display:flex;gap:7px;flex-wrap:wrap;}
+
+.hav{width:100%;aspect-ratio:1;border-radius:var(--r);background:linear-gradient(145deg,rgba(154,111,48,0.1) 0%,rgba(78,205,196,0.07) 60%,rgba(255,107,138,0.05) 100%);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--fH);font-size:6.5rem;font-weight:300;color:var(--gold);position:relative;overflow:hidden;margin-bottom:24px;}
+.hav::after{content:'SG';position:absolute;font-family:var(--fH);font-size:6.5rem;font-weight:300;color:var(--gold);opacity:0.9;}
+.hav-badge{background:var(--paper);border:1px solid var(--border);backdrop-filter:blur(12px);border-radius:9px;padding:8px 14px;font-family:var(--fM);font-size:0.6rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:20px;}
+
+.hstats{display:flex;flex-direction:column;}
+.hstat{padding:13px 0;border-bottom:1px solid var(--divider);display:flex;align-items:baseline;justify-content:space-between;}
+.hstat:last-child{border-bottom:none;}
+.hstat-v{font-family:var(--fH);font-size:2.3rem;font-weight:600;color:var(--gold);letter-spacing:-0.02em;line-height:1;}
+.hstat-l{font-family:var(--fM);font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;text-align:right;max-width:110px;line-height:1.5;}
+
+/* ════════════════════════════════════════════════════════
+   PAGE 2 — ABOUT
+   ════════════════════════════════════════════════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:48px;}
+.about-big{font-family:var(--fH);font-size:clamp(1.7rem,3.2vw,2.8rem);font-weight:300;line-height:1.28;color:var(--txt);}
+.about-big em{font-style:italic;color:var(--gold);}
+.about-body{font-family:var(--fB);font-size:0.95rem;line-height:1.9;color:var(--muted);}
+.about-body p{margin-bottom:16px;}
+.about-body strong{color:var(--txt);font-weight:500;}
+
+.pstrip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:32px;}
+.pcell{padding:18px 16px;border-right:1px solid var(--divider);}
+.pcell:last-child{border-right:none;}
+.pcell-l{font-family:var(--fM);font-size:0.57rem;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:6px;}
+.pcell-v{font-family:var(--fB);font-size:0.86rem;font-weight:500;color:var(--txt);line-height:1.45;}
+
+.vrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.vblock{padding:20px 18px;border:1px solid var(--border);border-radius:var(--r);background:var(--paper);transition:var(--ease);}
+.vblock:hover{border-color:var(--gold);background:var(--paperH);}
+.vicon{font-size:1.4rem;margin-bottom:8px;}
+.vtitle{font-family:var(--fH);font-size:1.1rem;font-weight:600;color:var(--txt);margin-bottom:5px;}
+.vdesc{font-family:var(--fB);font-size:0.8rem;color:var(--muted);line-height:1.65;}
+
+/* ════════════════════════════════════════════════════════
+   PAGE 3 — EXPERIENCE
+   ════════════════════════════════════════════════════════ */
+.exp-lay{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:360px;}
+.exp-l{border-right:1px solid var(--divider);padding-right:32px;display:flex;flex-direction:column;gap:4px;}
+.exp-tab{padding:13px 14px;border-radius:9px;cursor:pointer;transition:var(--ease);border:1px solid transparent;position:relative;}
+.exp-tab:hover{background:var(--paper);border-color:var(--border);}
+.exp-tab.active{background:rgba(154,111,48,0.07);border-color:var(--border);}
+.exp-tab.active::before{content:'';position:absolute;left:-1px;top:50%;transform:translateY(-50%);width:3px;height:44%;background:var(--gold);border-radius:0 2px 2px 0;}
+.etd{font-family:var(--fM);font-size:0.59rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:4px;}
+.ett{font-family:var(--fB);font-size:0.85rem;font-weight:600;color:var(--txt);margin-bottom:2px;}
+.etc{font-family:var(--fB);font-size:0.77rem;color:var(--muted);}
+.exp-r{padding-left:44px;}
+.exp-panel{display:none;}
+.exp-panel.active{display:block;}
+.exp-yr{font-family:var(--fM);font-size:0.63rem;color:var(--gold);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.exp-yr::before{content:'';display:block;width:18px;height:1px;background:var(--gold);}
+.exp-title{font-family:var(--fH);font-size:clamp(1.7rem,3.2vw,3rem);font-weight:300;line-height:1.12;color:var(--txt);margin-bottom:6px;}
+.exp-title em{font-style:italic;color:var(--gold);}
+.exp-co{font-family:var(--fB);font-size:0.88rem;color:var(--muted);margin-bottom:22px;}
+.ebadge{display:inline-flex;align-items:center;gap:6px;background:rgba(78,205,196,0.07);border:1px solid rgba(78,205,196,0.25);border-radius:50px;padding:4px 12px;font-family:var(--fM);font-size:0.59rem;color:var(--teal);letter-spacing:0.08em;margin-bottom:22px;}
+.epoints{display:flex;flex-direction:column;gap:8px;}
+.epoint{padding:11px 13px;border-left:2px solid var(--divider);transition:var(--ease);}
+.epoint:hover{border-left-color:var(--gold);padding-left:17px;}
+.epoint p{font-family:var(--fB);font-size:0.88rem;line-height:1.72;color:var(--muted);}
+.epoint p strong{color:var(--txt);font-weight:500;}
+.epoint-group-title{font-family:var(--fM);font-size:0.59rem;color:var(--gold);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;margin-top:16px;display:flex;align-items:center;gap:6px;}
+.epoint-group-title::before{content:'';display:block;width:10px;height:1px;background:var(--gold);}
+
+/* ════════════════════════════════════════════════════════
+   PAGE 4 — SKILLS
+   ════════════════════════════════════════════════════════ */
+.sk-lay{display:grid;grid-template-columns:1fr 1fr;gap:52px;}
+.sg-title{font-family:var(--fM);font-size:0.59rem;color:var(--gold);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.sg-title::before{content:'';display:block;width:12px;height:1px;background:var(--gold);}
+.sbar-item{margin-bottom:13px;}
+.sbar-h{display:flex;justify-content:space-between;font-family:var(--fB);font-size:0.84rem;font-weight:500;color:var(--txt);margin-bottom:6px;}
+.sbar-pct{font-family:var(--fM);font-size:0.66rem;color:var(--gold);}
+.sbar-tr{height:2px;background:var(--paper);border-radius:2px;overflow:hidden;border:1px solid var(--border);}
+.sbar-fi{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--teal));width:0;transition:width 1.2s cubic-bezier(0.23,1,0.32,1);}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tc{padding:11px 13px;border:1px solid var(--border);border-radius:9px;background:var(--paper);display:flex;align-items:center;gap:9px;transition:var(--ease);}
+.tc:hover{border-color:var(--gold);}
+.tci{font-size:1rem;}
+.tcn{font-family:var(--fB);font-size:0.8rem;color:var(--txt);font-weight:500;}
+.tagwrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;}
+.skill-group{margin-bottom:28px;}
+
+/* ════════════════════════════════════════════════════════
+   PAGE 5 — CONTACT
+   ════════════════════════════════════════════════════════ */
+.ct-lay{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+.ct-big{font-family:var(--fH);font-size:clamp(2.4rem,5vw,5.5rem);font-weight:300;line-height:0.93;letter-spacing:-0.025em;color:var(--txt);margin-bottom:28px;}
+.ct-big em{display:block;font-style:italic;color:var(--gold);}
+.ct-links{display:flex;flex-direction:column;}
+.clr{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--divider);text-decoration:none;color:inherit;transition:var(--ease);}
+.clr:first-child{border-top:1px solid var(--divider);}
+.clr:hover .cll{color:var(--gold);}
+.clr:hover .cla{transform:translate(3px,-3px);}
+.clm{font-family:var(--fM);font-size:0.57rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:3px;}
+.cll{font-family:var(--fB);font-size:0.92rem;font-weight:500;color:var(--txt);transition:var(--ease);}
+.cla{font-size:0.85rem;color:var(--muted);transition:var(--ease);}
+.ft{font-family:var(--fH);font-size:1.55rem;font-weight:400;color:var(--txt);margin-bottom:22px;font-style:italic;}
+.fld{margin-bottom:15px;}
+.fld label{display:block;font-family:var(--fM);font-size:0.57rem;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:6px;}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:var(--fB);font-size:0.88rem;color:var(--txt);outline:none;transition:var(--ease);resize:vertical;}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--muted);opacity:0.5;}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,111,48,0.1);}
+.fld select{appearance:none;cursor:pointer;}
+.fld textarea{min-height:96px;}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fsub{width:100%;padding:12px;background:var(--gold);color:#090c0f;font-family:var(--fB);font-size:0.82rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border-radius:8px;transition:var(--ease);cursor:pointer;border:none;}
+.fsub:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 9px 24px rgba(154,111,48,0.25);}
+
+/* ─── TOAST ──────────────────────────────────────────────── */
+#toast{position:fixed;bottom:28px;right:28px;z-index:9999;background:var(--sidebar-bg);border:1px solid rgba(78,205,196,0.4);color:var(--teal);border-radius:9px;padding:12px 20px;font-family:var(--fM);font-size:0.72rem;letter-spacing:0.08em;backdrop-filter:blur(12px);transform:translateY(18px);opacity:0;pointer-events:none;transition:all 0.4s cubic-bezier(0.23,1,0.32,1);}
+#toast.show{transform:translateY(0);opacity:1;}
+
+/* ─── LOADER ─────────────────────────────────────────────── */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--loader-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity 0.8s ease,visibility 0.8s ease;}
+#loader.gone{opacity:0;visibility:hidden;}
+.ld-n{font-family:var(--fH);font-size:2.6rem;font-weight:300;color:var(--txt);letter-spacing:-0.02em;}
+.ld-n em{font-style:italic;color:var(--gold);}
+.ld-s{font-family:var(--fM);font-size:0.62rem;color:var(--muted);letter-spacing:0.22em;text-transform:uppercase;}
+.ld-b{width:160px;height:1px;background:var(--border);border-radius:1px;overflow:hidden;}
+.ld-f{height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));width:0;animation:lf 1.9s ease forwards;}
+@keyframes lf{to{width:100%;}}
+
+/* ─── MOBILE ─────────────────────────────────────────────── */
+#mBtn{display:none;position:fixed;top:14px;left:14px;z-index:200;width:40px;height:40px;border-radius:9px;background:var(--sidebar-bg);border:1px solid var(--border);backdrop-filter:blur(12px);align-items:center;justify-content:center;font-size:1.1rem;color:var(--txt);}
+#mOv{display:none;position:fixed;inset:0;z-index:150;background:var(--loader-bg);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.mov-logo{font-family:var(--fH);font-size:2rem;font-weight:300;color:var(--gold);margin-bottom:24px;}
+.mov-link{font-family:var(--fB);font-size:1.05rem;font-weight:500;color:var(--muted);padding:12px 32px;border-radius:9px;cursor:pointer;transition:var(--ease);text-align:center;width:200px;border:1px solid transparent;}
+.mov-link:hover{color:var(--gold);border-color:var(--border);}
+
+/* ─── THEME FAB ──────────────────────────────────────────── */
+#themeFab{
+  position:fixed;top:16px;right:16px;z-index:200;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--sidebar-bg);
+  border:1px solid var(--border);
+  backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;
+  cursor:pointer;
+  transition:var(--ease);
+  box-shadow:0 4px 16px rgba(0,0,0,0.18);
+}
+#themeFab:hover{
+  border-color:var(--gold);
+  transform:scale(1.1);
+  box-shadow:0 6px 20px rgba(0,0,0,0.25);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:1100px){
+  .home-wrap{grid-template-columns:1fr;}.home-r{display:none;}
+  .exp-lay{grid-template-columns:1fr;}
+  .exp-l{border-right:none;border-bottom:1px solid var(--divider);padding-right:0;padding-bottom:18px;flex-direction:row;flex-wrap:wrap;gap:8px;}
+  .exp-tab.active::before{display:none;}
+  .exp-r{padding-left:0;padding-top:24px;}
+  .sk-lay{grid-template-columns:1fr;}
+  .ct-lay{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .vrow{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:860px){
+  #sidebar{display:none;}#mBtn{display:flex;}
+  .page{padding:56px 22px 60px;}
+  #pgDots{display:none;}
+  .pstrip{grid-template-columns:1fr 1fr;}
+  .vrow{grid-template-columns:1fr;}
+  .fr2{grid-template-columns:1fr;}
+  .home-l{padding:56px 22px 40px;}
+  .hname{font-size:clamp(3.5rem,15vw,7rem);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+<div id="noise"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <p class="ld-n">Sourav <em>Garg</em></p>
+  <p class="ld-s">Healthcare Recruiter · PACER Staffing</p>
+  <div class="ld-b"><div class="ld-f"></div></div>
+</div>
+
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sb-logo">SG</div>
+    <div class="sb-nav">
+      <div class="sb-link active" data-page="home"><span class="sb-icon">⌂</span><span class="sb-lbl">Home</span></div>
+      <div class="sb-link" data-page="about"><span class="sb-icon">◎</span><span class="sb-lbl">About</span></div>
+      <div class="sb-link" data-page="experience"><span class="sb-icon">◈</span><span class="sb-lbl">Experience</span></div>
+      <div class="sb-link" data-page="skills"><span class="sb-icon">◉</span><span class="sb-lbl">Skills</span></div>
+      <div class="sb-link" data-page="contact"><span class="sb-icon">◌</span><span class="sb-lbl">Contact</span></div>
+    </div>
+    <div class="sb-btm">
+      <div class="sb-line"></div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+        <span class="theme-icon" id="themeIcon">☀️</span>
+        <span class="theme-lbl" id="themeLbl">Light Mode</span>
+      </button>
+      <div class="sb-line"></div>
+      <a href="mailto:sgarg0164@gmail.com" class="sb-soc"><span class="sb-icon">@</span><span class="sb-lbl">sgarg0164@gmail.com</span></a>
+      <a href="tel:+916280171021" class="sb-soc"><span class="sb-icon">☏</span><span class="sb-lbl">+91 6280171021</span></a>
+    </div>
+  </nav>
+
+  <!-- THEME TOGGLE FAB (always visible top-right) -->
+  <button id="themeFab" onclick="toggleTheme()" title="Toggle light/dark mode">
+    <span id="themeFabIcon">☀️</span>
+  </button>
+
+  <!-- PAGE DOTS -->
+  <div id="pgDots">
+    <div class="pd active" data-page="home"></div>
+    <div class="pd" data-page="about"></div>
+    <div class="pd" data-page="experience"></div>
+    <div class="pd" data-page="skills"></div>
+    <div class="pd" data-page="contact"></div>
+  </div>
+
+  <main id="pages">
+
+    <!-- ═══ HOME ══════════════════════════════════════════ -->
+    <div class="page active" id="pg-home">
+      <div class="home-wrap">
+        <div class="home-l">
+          <div>
+            <div class="htag"><div class="htag-dot"></div>Healthcare Recruiter · Chandigarh, India</div>
+            <h1 class="hname rv">Sourav<span class="ghost">Garg</span></h1>
+            <p class="htitle rv d1">Healthcare Recruiter → Senior Healthcare Recruiter</p>
+            <p class="hdesc rv d2">
+              Results-driven recruiter with <strong>3+ years of experience</strong> specializing in nursing hiring
+              (RN, LPN, CNA) and allied staffing at <strong>PACER Staffing</strong>.
+              Promoted within <strong>18 months</strong> for strong performance.
+              Closed <strong>60+ positions</strong> and generated <strong>$200+ gross margin</strong>.
+              Experienced in mentoring recruiters and handling team responsibilities.
+              Seeking a <strong>Team Lead role</strong>.
+            </p>
+            <div class="hbtns rv d3">
+              <button class="btn btn-g" onclick="goTo('contact')">Get In Touch ↗</button>
+              <button class="btn btn-o" onclick="goTo('experience')">View Experience →</button>
+            </div>
+            <div class="hpills rv d4">
+              <span class="pill pill-g">RN · LPN · CNA</span>
+              <span class="pill pill-g">Allied Staffing</span>
+              <span class="pill pill-t">Credentialing</span>
+              <span class="pill pill-t">Full-Cycle</span>
+              <span class="pill">Team Mentoring</span>
+              <span class="pill">PACER Staffing</span>
+            </div>
+          </div>
+          <div class="rv d5" style="margin-top:36px;border-top:1px solid var(--divider);padding-top:20px;">
+            <p class="sm" style="margin-bottom:9px;letter-spacing:0.16em;">NAVIGATE</p>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button class="pill" onclick="goTo('about')">About ↗</button>
+              <button class="pill" onclick="goTo('experience')">Experience ↗</button>
+              <button class="pill" onclick="goTo('skills')">Skills ↗</button>
+              <button class="pill" onclick="goTo('contact')">Contact ↗</button>
+            </div>
+          </div>
+        </div>
+        <div class="home-r rv d2">
+          <div>
+            <div class="hav"></div>
+            <div class="hav-badge">03+ YRS · PACER STAFFING</div>
+          </div>
+          <div class="hstats">
+            <div class="hstat"><div class="hstat-v">60+</div><div class="hstat-l">Positions Closed</div></div>
+            <div class="hstat"><div class="hstat-v">$200+</div><div class="hstat-l">Gross Margin</div></div>
+            <div class="hstat"><div class="hstat-v">3–4</div><div class="hstat-l">Recruiters Mentored</div></div>
+            <div class="hstat"><div class="hstat-v">18mo</div><div class="hstat-l">Time to Promotion</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ABOUT ══════════════════════════════════════════ -->
+    <div class="page" id="pg-about">
+      <div class="ptop"><div class="ptag">About</div><div class="pnum">02 / 05</div></div>
+      <div class="about-grid">
+        <div class="rv">
+          <p class="about-big">Results-driven recruiter<br>with a <em>proven track record</em><br>in healthcare staffing.</p>
+        </div>
+        <div class="rv d1 about-body">
+          <p>
+            <strong>3+ years of experience</strong> specializing in nursing hiring — RN, LPN, CNA — and allied staffing.
+            Based in Chandigarh, India, working with US healthcare markets at PACER Staffing since March 2023.
+          </p>
+          <p>
+            Promoted from Healthcare Recruiter to <strong>Senior Healthcare Recruiter within 18 months</strong> based on strong performance — closed 60+ healthcare positions across nursing and allied roles, generating a total gross margin exceeding $200+.
+          </p>
+          <p>
+            Handles <strong>full-cycle recruitment</strong>: sourcing, screening, interviews, credentialing, licensing, compliance, and onboarding. Built a <strong>strong network of RN and LPN candidates</strong> working consistently for over 2+ years. Strong hold on Facebook for candidate sourcing.
+          </p>
+          <p>
+            Educated in <strong>Mechanical Engineering (B.Tech)</strong> at Chandigarh Group of Colleges, Jhanjeri, Mohali (2019–2023). Fluent in <strong>English, Hindi,</strong> and <strong>Punjabi</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="pstrip rv d2">
+        <div class="pcell"><div class="pcell-l">Company</div><div class="pcell-v">PACER Staffing</div></div>
+        <div class="pcell"><div class="pcell-l">Tenure</div><div class="pcell-v">Mar 2023 – Present</div></div>
+        <div class="pcell"><div class="pcell-l">Education</div><div class="pcell-v">B.Tech Mech. Eng.<br>CGC 2019–2023</div></div>
+        <div class="pcell"><div class="pcell-l">Location</div><div class="pcell-v">Chandigarh, India</div></div>
+      </div>
+      <div class="vrow rv d3">
+        <div class="vblock"><div class="vicon">🏥</div><div class="vtitle">Nursing Specialist</div><div class="vdesc">Specialized in RN, LPN, and CNA recruitment with deep knowledge of nursing roles and credentialing requirements.</div></div>
+        <div class="vblock"><div class="vicon">👥</div><div class="vtitle">Team Leader</div><div class="vdesc">Trained and mentored 3–4 associate recruiters, improving team performance on sourcing and submission quality.</div></div>
+        <div class="vblock"><div class="vicon">📈</div><div class="vtitle">High Performer</div><div class="vdesc">Promoted in 18 months. Closed 60+ positions and generated $200+ gross margin across nursing and allied roles.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ EXPERIENCE ══════════════════════════════════════ -->
+    <div class="page" id="pg-experience">
+      <div class="ptop"><div class="ptag">Experience</div><div class="pnum">03 / 05</div></div>
+      <div class="exp-lay">
+        <div class="exp-l rv">
+          <div class="exp-tab active" data-exp="0">
+            <div class="etd">Mar 2023 – Present</div>
+            <div class="ett">Sr. Healthcare Recruiter</div>
+            <div class="etc">PACER Staffing</div>
+          </div>
+          <div class="exp-tab" data-exp="1">
+            <div class="etd">2019 – 2023</div>
+            <div class="ett">B.Tech Mech. Engineering</div>
+            <div class="etc">Chandigarh Group of Colleges</div>
+          </div>
+        </div>
+        <div class="exp-r rv d2">
+
+          <!-- PACER -->
+          <div class="exp-panel active" id="exp-0">
+            <div class="exp-yr">Mar 2023 – Present</div>
+            <h2 class="exp-title">Healthcare Recruiter →<br><em>Senior Healthcare Recruiter</em></h2>
+            <p class="exp-co">PACER Staffing · Promoted Sep 2024</p>
+            <div class="ebadge">🚀 Promoted within 18 months</div>
+
+            <div class="epoint-group-title">Core Responsibilities</div>
+            <div class="epoints">
+              <div class="epoint"><p>Managed <strong>full-cycle recruitment</strong> focusing on nursing roles (RN, LPN, CNA) and partial allied healthcare hiring.</p></div>
+              <div class="epoint"><p>Sourced candidates through <strong>LinkedIn, job boards, referrals, Facebook,</strong> and direct outreach.</p></div>
+              <div class="epoint"><p>Conducted <strong>screening, interviews,</strong> and end-to-end recruitment coordination.</p></div>
+              <div class="epoint"><p>Ensured compliance with <strong>credentialing, licensing,</strong> and onboarding requirements.</p></div>
+              <div class="epoint"><p>Handled multiple <strong>high-priority requirements</strong> in a fast-paced environment.</p></div>
+              <div class="epoint"><p>Built strong <strong>client relationships</strong> and consistently met hiring targets.</p></div>
+            </div>
+
+            <div class="epoint-group-title">Leadership & Team Handling</div>
+            <div class="epoints">
+              <div class="epoint"><p>Trained and mentored <strong>3–4 associate recruiters</strong> on sourcing, screening, and recruitment processes.</p></div>
+              <div class="epoint"><p>Improved team performance by guiding on <strong>requirement understanding and submission quality.</strong></p></div>
+              <div class="epoint"><p>Supported team in achieving <strong>hiring targets</strong> and managing priority roles.</p></div>
+              <div class="epoint"><p>Assisted in resolving <strong>escalations</strong> and handling critical client requirements.</p></div>
+            </div>
+
+            <div class="epoint-group-title">Key Achievements</div>
+            <div class="epoints">
+              <div class="epoint"><p>Closed <strong>60+ healthcare positions</strong> across nursing and allied roles.</p></div>
+              <div class="epoint"><p>Generated total gross margin <strong>exceeding $200+.</strong></p></div>
+              <div class="epoint"><p>Built a strong network of <strong>RN and LPN candidates</strong> working consistently for over 2+ years.</p></div>
+              <div class="epoint"><p>Promoted within <strong>18 months</strong> based on performance.</p></div>
+              <div class="epoint"><p>Strong hold on <strong>Facebook</strong> for candidate sourcing.</p></div>
+            </div>
+          </div>
+
+          <!-- EDUCATION -->
+          <div class="exp-panel" id="exp-1">
+            <div class="exp-yr">2019 – 2023</div>
+            <h2 class="exp-title">Bachelor of Technology<br><em>Mechanical Engineering</em></h2>
+            <p class="exp-co">Chandigarh Group of Colleges, Jhanjeri, Mohali</p>
+            <div class="epoints">
+              <div class="epoint"><p>Completed a <strong>4-year B.Tech degree in Mechanical Engineering</strong>, developing analytical and systems-driven thinking.</p></div>
+              <div class="epoint"><p>Transitioned directly into <strong>healthcare staffing</strong> post-graduation, applying structured problem-solving to recruitment pipelines.</p></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SKILLS ══════════════════════════════════════════ -->
+    <div class="page" id="pg-skills">
+      <div class="ptop"><div class="ptag">Skills</div><div class="pnum">04 / 05</div></div>
+      <div class="sk-lay">
+        <div>
+          <div class="skill-group rv">
+            <div class="sg-title">Recruitment</div>
+            <div class="sbar-item"><div class="sbar-h"><span>Full-Cycle Recruitment</span><span class="sbar-pct">●●●●●</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="96"></div></div></div>
+            <div class="sbar-item"><div class="sbar-h"><span>Talent Sourcing</span><span class="sbar-pct">●●●●●</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="94"></div></div></div>
+            <div class="sbar-item"><div class="sbar-h"><span>Candidate Screening</span><span class="sbar-pct">●●●●●</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="93"></div></div></div>
+            <div class="sbar-item"><div class="sbar-h"><span>Offer Negotiation</span><span class="sbar-pct">●●●●○</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="85"></div></div></div>
+            <div class="sbar-item"><div class="sbar-h"><span>Pipeline Management</span><span class="sbar-pct">●●●●●</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="90"></div></div></div>
+          </div>
+          <div class="skill-group rv d1">
+            <div class="sg-title">Healthcare</div>
+            <div class="sbar-item"><div class="sbar-h"><span>Nursing Recruitment (RN, LPN, CNA)</span><span class="sbar-pct">●●●●●</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="97"></div></div></div>
+            <div class="sbar-item"><div class="sbar-h"><span>Allied Hiring</span><span class="sbar-pct">●●●●○</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="82"></div></div></div>
+            <div class="sbar-item"><div class="sbar-h"><span>Credentialing & Compliance</span><span class="sbar-pct">●●●●●</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="91"></div></div></div>
+          </div>
+          <div class="skill-group rv d2">
+            <div class="sg-title">Leadership</div>
+            <div class="sbar-item"><div class="sbar-h"><span>Team Mentoring & Training</span><span class="sbar-pct">●●●●○</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="86"></div></div></div>
+            <div class="sbar-item"><div class="sbar-h"><span>Team Handling</span><span class="sbar-pct">●●●●○</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="84"></div></div></div>
+            <div class="sbar-item"><div class="sbar-h"><span>Performance Management</span><span class="sbar-pct">●●●●○</span></div><div class="sbar-tr"><div class="sbar-fi" data-w="80"></div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group rv d1">
+            <div class="sg-title">Tools & Platforms</div>
+            <div class="tgrid">
+              <div class="tc"><span class="tci">🔗</span><span class="tcn">LinkedIn Recruiter</span></div>
+              <div class="tc"><span class="tci">🔍</span><span class="tcn">Indeed</span></div>
+              <div class="tc"><span class="tci">📣</span><span class="tcn">Monster</span></div>
+              <div class="tc"><span class="tci">👥</span><span class="tcn">Facebook</span></div>
+              <div class="tc"><span class="tci">🗃️</span><span class="tcn">ATS / CRM Systems</span></div>
+            </div>
+          </div>
+          <div class="skill-group rv d2">
+            <div class="sg-title">Core Skills</div>
+            <div class="tagwrap">
+              <span class="pill pill-g">Client Relationship Management</span>
+              <span class="pill pill-g">Communication</span>
+              <span class="pill pill-g">Time Management</span>
+            </div>
+          </div>
+          <div class="skill-group rv d3">
+            <div class="sg-title">Languages</div>
+            <div class="tagwrap">
+              <span class="pill pill-t">English</span>
+              <span class="pill pill-t">Hindi</span>
+              <span class="pill pill-t">Punjabi</span>
+            </div>
+          </div>
+          <div class="skill-group rv d4">
+            <div class="sg-title">All Skill Tags</div>
+            <div class="tagwrap">
+              <span class="pill">Full-Cycle Recruitment</span>
+              <span class="pill">Talent Sourcing</span>
+              <span class="pill">Candidate Screening</span>
+              <span class="pill">Offer Negotiation</span>
+              <span class="pill">Pipeline Management</span>
+              <span class="pill">Nursing Recruitment</span>
+              <span class="pill">Allied Hiring</span>
+              <span class="pill">Credentialing</span>
+              <span class="pill">Compliance</span>
+              <span class="pill">Team Mentoring</span>
+              <span class="pill">Training</span>
+              <span class="pill">Team Handling</span>
+              <span class="pill">Performance Management</span>
+              <span class="pill">Client Relationship</span>
+              <span class="pill">Communication</span>
+              <span class="pill">Time Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CONTACT ══════════════════════════════════════════ -->
+    <div class="page" id="pg-contact">
+      <div class="ptop"><div class="ptag">Contact</div><div class="pnum">05 / 05</div></div>
+      <div class="ct-lay">
+        <div>
+          <h2 class="ct-big rv">Let's<br>connect<br><em>today.</em></h2>
+          <p class="lead rv d1" style="margin-bottom:24px;max-width:340px;">Open to Team Lead roles, staffing partnerships, and new opportunities in healthcare recruitment.</p>
+          <div class="ct-links rv d2">
+            <a href="mailto:sgarg0164@gmail.com" class="clr">
+              <div><div class="clm">Email</div><div class="cll">sgarg0164@gmail.com</div></div>
+              <span class="cla">↗</span>
+            </a>
+            <a href="tel:+916280171021" class="clr">
+              <div><div class="clm">Phone</div><div class="cll">+91 6280171021</div></div>
+              <span class="cla">↗</span>
+            </a>
+            <div class="clr">
+              <div><div class="clm">Location</div><div class="cll">Chandigarh, India</div></div>
+              <span class="cla">—</span>
+            </div>
+            <div class="clr">
+              <div><div class="clm">Current Company</div><div class="cll">PACER Staffing (Mar 2023 – Present)</div></div>
+              <span class="cla">—</span>
+            </div>
+          </div>
+          <div class="rv d3" style="margin-top:24px;">
+            <div class="tagwrap">
+              <span class="pill pill-t">Team Lead Roles</span>
+              <span class="pill pill-t">Staffing Partnerships</span>
+              <span class="pill pill-t">Healthcare Recruitment</span>
+            </div>
+          </div>
+        </div>
+        <div class="rv d2">
+          <p class="ft">Send a message</p>
+          <div class="fr2">
+            <div class="fld"><label>Your Name</label><input type="text" id="cN" placeholder="Your name"></div>
+            <div class="fld"><label>Email</label><input type="email" id="cE" placeholder="your@email.com"></div>
+          </div>
+          <div class="fld">
+            <label>Topic</label>
+            <select id="cT">
+              <option value="">Select a topic...</option>
+              <option>Team Lead Opportunity</option>
+              <option>Staffing Partnership</option>
+              <option>Recruitment Enquiry</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fld"><label>Message</label><textarea id="cM" placeholder="Your message..."></textarea></div>
+          <button class="fsub" onclick="sendMsg()">Send Message →</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MOBILE -->
+<button id="mBtn" onclick="toggleMob()">☰</button>
+<div id="mOv">
+  <div class="mov-logo">SG</div>
+  <div class="mov-link" onclick="goMob('home')">Home</div>
+  <div class="mov-link" onclick="goMob('about')">About</div>
+  <div class="mov-link" onclick="goMob('experience')">Experience</div>
+  <div class="mov-link" onclick="goMob('skills')">Skills</div>
+  <div class="mov-link" onclick="goMob('contact')">Contact</div>
+  <div class="mov-link" style="margin-top:12px;color:var(--gold)" onclick="toggleTheme();document.getElementById('mOv').style.display='none';" id="movTheme">☀️ Light Mode</div>
+</div>
+
+<div id="toast">✓ Message sent — I'll reply soon.</div>
+
+<script>
+/* ─── LIVE CANVAS ─────────────────────────────────────────── */
+const CV = document.getElementById('bgCanvas');
+const CX = CV.getContext('2d');
+let W, H, PTS, CT = 0;
+const MOUSE = {x:-9999,y:-9999};
+let isDark = true;
+
+function getThemeColors(){
+  return isDark
+    ? { fill:'rgba(9,12,15,0.90)', pt:['201,169,110','78,205,196','232,228,221'], neb:['rgba(201,169,110,0.030)','rgba(78,205,196,0.024)','rgba(255,107,138,0.018)','rgba(201,169,110,0.022)','rgba(78,205,196,0.016)'], line:'rgba(201,169,110,0.09)' }
+    : { fill:'rgba(245,241,234,0.88)', pt:['154,111,48','42,157,150','26,23,20'], neb:['rgba(154,111,48,0.055)','rgba(42,157,150,0.040)','rgba(200,100,120,0.030)','rgba(154,111,48,0.040)','rgba(42,157,150,0.028)'], line:'rgba(154,111,48,0.11)' };
+}
+
+class Pt{
+  constructor(){this.init();}
+  init(){
+    this.x=Math.random()*W; this.y=Math.random()*H;
+    this.r=Math.random()*1.4+0.3;
+    this.vx=(Math.random()-.5)*0.28; this.vy=(Math.random()-.5)*0.28;
+    this.op=Math.random()*0.55+0.08;
+    this.ph=Math.random()*Math.PI*2;
+    const n=Math.random();
+    const tc=getThemeColors().pt;
+    this.ci=n<0.42?0:n<0.68?1:2;
+  }
+  tick(){
+    const tc=getThemeColors().pt;
+    this.ph+=0.007;
+    this.x+=this.vx; this.y+=this.vy;
+    const dx=this.x-MOUSE.x, dy=this.y-MOUSE.y;
+    const d=Math.sqrt(dx*dx+dy*dy);
+    if(d<110){const f=(110-d)/110; this.x+=dx/d*f*1.4; this.y+=dy/d*f*1.4;}
+    if(this.x<-8)this.x=W+8; if(this.x>W+8)this.x=-8;
+    if(this.y<-8)this.y=H+8; if(this.y>H+8)this.y=-8;
+    this._o=Math.max(0.04,Math.min(0.72,this.op+Math.sin(this.ph)*0.14));
+    this._c=tc[this.ci];
+  }
+  draw(){
+    CX.beginPath(); CX.arc(this.x,this.y,this.r,0,Math.PI*2);
+    CX.fillStyle=`rgba(${this._c},${this._o})`; CX.fill();
+  }
+}
+
+function drawLines(){
+  const md=115, lc=getThemeColors().line;
+  for(let i=0;i<PTS.length;i++){
+    for(let j=i+1;j<PTS.length;j++){
+      const a=PTS[i],b=PTS[j];
+      const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<md){
+        const alpha=(1-d/md);
+        CX.beginPath(); CX.moveTo(a.x,a.y); CX.lineTo(b.x,b.y);
+        // parse base color from lc string
+        CX.strokeStyle=lc.replace(')',`,${alpha*0.9})`).replace('rgba(','rgba(').replace(',0.09)','').replace(',0.11)','');
+        // simpler approach:
+        CX.strokeStyle=isDark?`rgba(201,169,110,${alpha*0.09})`:`rgba(154,111,48,${alpha*0.11})`;
+        CX.lineWidth=0.5; CX.stroke();
+      }
+    }
+  }
+}
+
+function drawNebula(){
+  CT+=0.0025;
+  const cols=getThemeColors().neb;
+  const bs=[
+    {x:W*0.14+Math.sin(CT*0.7)*W*0.055, y:H*0.18+Math.cos(CT*0.5)*H*0.045, r:W*0.26, c:cols[0]},
+    {x:W*0.78+Math.cos(CT*0.6)*W*0.04,  y:H*0.65+Math.sin(CT*0.8)*H*0.05,  r:W*0.32, c:cols[1]},
+    {x:W*0.5+Math.sin(CT*0.45)*W*0.06,  y:H*0.88+Math.cos(CT*0.35)*H*0.03, r:W*0.22, c:cols[2]},
+    {x:W*0.88+Math.cos(CT*0.55)*W*0.03, y:H*0.08+Math.sin(CT*0.65)*H*0.04, r:W*0.24, c:cols[3]},
+    {x:W*0.35+Math.sin(CT*0.3)*W*0.04,  y:H*0.5+Math.cos(CT*0.4)*H*0.06,  r:W*0.20, c:cols[4]},
+  ];
+  bs.forEach(b=>{
+    const g=CX.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+    g.addColorStop(0,b.c); g.addColorStop(1,'rgba(0,0,0,0)');
+    CX.fillStyle=g; CX.beginPath(); CX.arc(b.x,b.y,b.r,0,Math.PI*2); CX.fill();
+  });
+}
+
+function canvasLoop(){
+  const fill = getThemeColors().fill;
+  CX.fillStyle=fill; CX.fillRect(0,0,W,H);
+  drawNebula(); drawLines();
+  PTS.forEach(p=>{p.tick();p.draw();});
+  requestAnimationFrame(canvasLoop);
+}
+
+function initCanvas(){
+  W=CV.width=window.innerWidth; H=CV.height=window.innerHeight;
+  PTS=Array.from({length:90},()=>new Pt());
+}
+window.addEventListener('resize',initCanvas);
+window.addEventListener('mousemove',e=>{MOUSE.x=e.clientX;MOUSE.y=e.clientY;});
+initCanvas(); canvasLoop();
+
+/* ─── THEME TOGGLE ───────────────────────────────────────── */
+function toggleTheme(){
+  isDark=!isDark;
+  document.documentElement.setAttribute('data-theme', isDark?'dark':'light');
+  const darkIcon='☀️', lightIcon='🌙';
+  document.getElementById('themeIcon').textContent = isDark?darkIcon:lightIcon;
+  document.getElementById('themeLbl').textContent = isDark?'Light Mode':'Dark Mode';
+  document.getElementById('themeFabIcon').textContent = isDark?darkIcon:lightIcon;
+  const mt=document.getElementById('movTheme');
+  if(mt) mt.textContent=(isDark?'☀️ Light Mode':'🌙 Dark Mode');
+  localStorage.setItem('theme', isDark?'dark':'light');
+}
+// restore saved theme
+(function(){
+  const saved=localStorage.getItem('theme');
+  if(saved==='light'){toggleTheme();}
+  // ensure FAB always shows correct icon on first load
+  document.getElementById('themeFabIcon').textContent = isDark?'☀️':'🌙';
+})();
+
+/* ─── PAGE SYSTEM ────────────────────────────────────────── */
+const PAGES=['home','about','experience','skills','contact'];
+let cur='home';
+
+function goTo(name){
+  if(!PAGES.includes(name)||name===cur)return;
+  document.getElementById('pg-'+cur).classList.remove('active');
+  document.querySelectorAll('.sb-link,.pd').forEach(e=>e.classList.remove('active'));
+  cur=name;
+  const pg=document.getElementById('pg-'+name);
+  pg.classList.add('active'); pg.scrollTop=0;
+  document.querySelectorAll(`[data-page="${name}"]`).forEach(e=>e.classList.add('active'));
+  setTimeout(()=>{
+    pg.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+    if(name==='skills'){
+      setTimeout(()=>pg.querySelectorAll('.sbar-fi').forEach(b=>b.style.width=b.dataset.w+'%'),200);
+    }
+  },80);
+}
+
+document.querySelectorAll('[data-page]').forEach(el=>{
+  el.addEventListener('click',()=>goTo(el.dataset.page));
+});
+window.addEventListener('keydown',e=>{
+  const i=PAGES.indexOf(cur);
+  if((e.key==='ArrowRight'||e.key==='ArrowDown')&&i<PAGES.length-1)goTo(PAGES[i+1]);
+  if((e.key==='ArrowLeft'||e.key==='ArrowUp')&&i>0)goTo(PAGES[i-1]);
+});
+
+/* ─── EXPERIENCE TABS ────────────────────────────────────── */
+document.querySelectorAll('.exp-tab').forEach(tab=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.exp-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.exp-panel').forEach(p=>p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('exp-'+this.dataset.exp).classList.add('active');
+  });
+});
+
+/* ─── MOBILE ─────────────────────────────────────────────── */
+function toggleMob(){
+  const ov=document.getElementById('mOv');
+  ov.style.display=ov.style.display==='flex'?'none':'flex';
+}
+function goMob(name){document.getElementById('mOv').style.display='none';goTo(name);}
+
+/* ─── LOADER ─────────────────────────────────────────────── */
+window.addEventListener('load',function(){
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('gone');
+    document.querySelectorAll('#pg-home .rv').forEach(e=>e.classList.add('in'));
+  },2100);
+});
+
+/* ─── CONTACT FORM ───────────────────────────────────────── */
+function sendMsg(){
+  const n=document.getElementById('cN').value.trim();
+  const e=document.getElementById('cE').value.trim();
+  const m=document.getElementById('cM').value.trim();
+  if(!n||!e||!m){alert('Please fill in name, email, and message.');return;}
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+  document.getElementById('cN').value='';
+  document.getElementById('cE').value='';
+  document.getElementById('cM').value='';
+  document.getElementById('cT').value='';
+}
+</script>
+</body>
+</html>
